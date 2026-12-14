@@ -32,7 +32,7 @@ jobs:
           app="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/App.app"
           test -x "$app/App"
           test -s "$app/public/index.html"
-          lipo -verify_arch arm64 "$app/App"
+          lipo "$app/App" -verify_arch arm64
           mkdir Payload
           ditto "$app" Payload/App.app
           /usr/bin/zip -qry Costa-unsigned.ipa Payload
