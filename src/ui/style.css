@@ -1,0 +1,154 @@
+* {
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #18344b;
+  color: white;
+  font: 600 15px system-ui;
+  --l: max(18px, env(safe-area-inset-left));
+  --r: max(18px, env(safe-area-inset-right));
+  --t: max(14px, env(safe-area-inset-top));
+  --b: max(18px, env(safe-area-inset-bottom));
+}
+body > *,
+button {
+  touch-action: none;
+}
+body > * {
+  position: fixed;
+}
+#pad,
+#look {
+  inset: 0 55% 0 0;
+}
+#look {
+  inset: 0 0 0 45%;
+}
+button,
+header,
+section,
+#stick {
+  background: #102136ce;
+  border: 1px solid #ffffff42;
+  border-radius: 24px;
+  color: white;
+  padding: 13px 20px;
+  font: inherit;
+}
+button:active {
+  background: #098881;
+}
+header {
+  top: var(--t);
+  left: var(--l);
+  pointer-events: none;
+}
+b {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #6cffda;
+}
+#stats {
+  color: #ffda93;
+}
+#goal,
+#notice {
+  top: calc(var(--t) + 84px);
+  left: var(--l);
+  text-shadow: 0 1px 4px black;
+  pointer-events: none;
+}
+#notice {
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+footer {
+  bottom: var(--b);
+  right: var(--r);
+  display: flex;
+  gap: 9px;
+}
+#act {
+  background: #8efbe2;
+  color: #09283b;
+}
+#mobile {
+  right: var(--r);
+  top: var(--t);
+  font-size: 25px;
+}
+#stick {
+  display: none;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  padding: 32px;
+  background: #ffffff22;
+}
+i {
+  display: block;
+  background: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+section {
+  right: var(--r);
+  bottom: var(--b);
+  height: min(540px, 100dvh - var(--b) - var(--t));
+  width: min(310px, 90vw);
+  background: linear-gradient(150deg, #244066, #091020);
+  border: 5px solid #12131a;
+  transform: translateY(130%);
+  transition: 0.25s;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  touch-action: pan-y;
+}
+.open {
+  transform: none;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav button {
+  font-size: 22px;
+  padding: 6px 16px;
+}
+main {
+  overflow: auto;
+  text-align: center;
+  padding: 8px;
+  touch-action: pan-y;
+}
+main button,
+img,
+main canvas {
+  width: 100%;
+  margin: 5px 0;
+  border-radius: 16px;
+  touch-action: pan-y;
+}
+main canvas {
+  max-width: 42dvh;
+}
+main button {
+  background: #ffffff19;
+}
+@media (max-width: 600px) {
+  #notice {
+    top: 22%;
+  }
+}
